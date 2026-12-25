@@ -11,6 +11,14 @@
 	"version": "v1.0.0",
 	"developer": "RayDeeUx",
 	"description": "Evere.",
+	"settings": {
+		"channelIndex": {
+			"name": "Channel To Measure",
+			"type": "int",
+			"default": 0,
+			"min": 0
+		}
+	},
 	"issues": {
 		"url": "https://discord.com/channels/911701438269386882/1205523212444639292",
 		"info": "Ping me <cl>(@erymanthus)</c> in the Geode SDK Discord server's <cl>#help</c> channel if you need help. <cr>DMs are NOT accepted.</c>"

@@ -10,9 +10,9 @@ class $modify(MyLevelEditorLayer, LevelEditorLayer) {
 	};
 	bool init(GJGameLevel* level, bool noUI) {
 		if (!LevelEditorLayer::init(level, noUI)) return false;
-		m_fields->label = CCLabelBMFont::create("Stopped at: 0", "chatFont.fnt");
+		m_fields->label = CCLabelBMFont::create(fmt::format("Channel {} Stopped at: 0", std::clamp<int>(Mod::get()->getSettingValue<int>("channelIndex"), 0, 2123456789)).c_str(), "chatFont.fnt");
 		m_fields->label->setID(STOPPED_AT);
-		m_fields->label->setPosition((m_fields->label->getScaledContentSize() / 2.f) + CCSize{2.5f, 2.5f});
+		m_fields->label->setPosition((m_fields->label->getScaledContentSize() / 2.f) + CCSize{3.f, 3.f});
 		this->m_editorUI->addChild(m_fields->label);
 		m_fields->label->runAction(geode::cocos::CallFuncExt::create([bar = geode::Ref(m_fields->label)]() {
 			bar->setZOrder(20261225);
@@ -23,9 +23,10 @@ class $modify(MyLevelEditorLayer, LevelEditorLayer) {
 		FMOD::Channel* channel;
 		FMOD_RESULT result;
 
+		const int channelIndex = std::clamp<int>(Mod::get()->getSettingValue<int>("channelIndex"), 0, 2123456789);
 		unsigned int i = 0;
 
-		result = FMODAudioEngine::get()->m_backgroundMusicChannel->getChannel(0, &channel);
+		result = FMODAudioEngine::get()->m_backgroundMusicChannel->getChannel(channelIndex, &channel);
 		if (result != FMOD_OK) {
 			return;
 		}
@@ -36,7 +37,7 @@ class $modify(MyLevelEditorLayer, LevelEditorLayer) {
 		}
 
 		if (auto label = m_fields->label) {
-			label->setString(fmt::format("Stopped at: {}", i).c_str());
+			label->setString(fmt::format("Channel {} Stopped at: {}", channelIndex, i).c_str());
 		}
 
 		LevelEditorLayer::onStopPlaytest();
