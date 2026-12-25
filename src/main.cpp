@@ -6,16 +6,17 @@ using namespace geode::prelude;
 
 class $modify(MyLevelEditorLayer, LevelEditorLayer) {
 	struct Fields {
-		~Fields() {
-			geode::OverlayManager::get()->removeChildByID(STOPPED_AT);
-		}
+		CCLabelBMFont* label {};
 	};
 	bool init(GJGameLevel* level, bool noUI) {
 		if (!LevelEditorLayer::init(level, noUI)) return false;
 		CCLabelBMFont* foo = CCLabelBMFont::create("Stopped at: 0", "chatFont.fnt");
 		foo->setID(STOPPED_AT);
 		foo->setPosition((foo->getScaledContentSize() / 2.f) + CCSize{2.5f, 2.5f});
-		geode::OverlayManager::get()->addChild(foo);
+		this->m_editorUI->addChild(foo);
+		foo->runAction(geode::cocos::CallFuncExt::create([bar = geode::Ref(foo)]() {
+			bar->setZOrder(20261225);
+		}));
 		return true;
 	}
 	void onStopPlaytest() {
@@ -30,10 +31,14 @@ class $modify(MyLevelEditorLayer, LevelEditorLayer) {
 		}
 
 		result = channel->getPosition(&i, FMOD_TIMEUNIT_MS);
+		if (result != FMOD_OK) {
+			return;
+		}
 
-		if (auto label = typeinfo_cast<CCLabelBMFont*>(geode::OverlayManager::get()->getChildByID(STOPPED_AT))) {
+		if (auto label = m_fields->label) {
 			label->setString(fmt::format("Stopped at: {}", i).c_str());
 		}
+
 		LevelEditorLayer::onStopPlaytest();
 	}
 };
