@@ -10,11 +10,11 @@ class $modify(MyLevelEditorLayer, LevelEditorLayer) {
 	};
 	bool init(GJGameLevel* level, bool noUI) {
 		if (!LevelEditorLayer::init(level, noUI)) return false;
-		CCLabelBMFont* foo = CCLabelBMFont::create("Stopped at: 0", "chatFont.fnt");
-		foo->setID(STOPPED_AT);
-		foo->setPosition((foo->getScaledContentSize() / 2.f) + CCSize{2.5f, 2.5f});
-		this->m_editorUI->addChild(foo);
-		foo->runAction(geode::cocos::CallFuncExt::create([bar = geode::Ref(foo)]() {
+		m_fields->label = CCLabelBMFont::create("Stopped at: 0", "chatFont.fnt");
+		m_fields->label->setID(STOPPED_AT);
+		m_fields->label->setPosition((m_fields->label->getScaledContentSize() / 2.f) + CCSize{2.5f, 2.5f});
+		this->m_editorUI->addChild(m_fields->label);
+		m_fields->label->runAction(geode::cocos::CallFuncExt::create([bar = geode::Ref(m_fields->label)]() {
 			bar->setZOrder(20261225);
 		}));
 		return true;
