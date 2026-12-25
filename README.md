@@ -1,4 +1,4 @@
-# FixSimplePlayerTallIcons
-This is where they make a mod.
+# StoppedAtLabel
+Evere.
 
 This [Geode mod](https://geode-sdk.org) is licensed under LGPLv2.
