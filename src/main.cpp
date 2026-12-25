@@ -25,7 +25,7 @@ class $modify(MyLevelEditorLayer, LevelEditorLayer) {
 
 		unsigned int i = 0;
 
-		result = FMODAudioEngine::get()->m_backgroundMusicChannel->getChannel(index, &channel);
+		result = FMODAudioEngine::get()->m_backgroundMusicChannel->getChannel(0, &channel);
 		if (result != FMOD_OK) {
 			return;
 		}
