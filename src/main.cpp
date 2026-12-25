@@ -19,7 +19,6 @@ class $modify(MyLevelEditorLayer, LevelEditorLayer) {
 		return true;
 	}
 	void onStopPlaytest() {
-		LevelEditorLayer::onStopPlaytest();
 		FMOD::Channel* channel;
 		FMOD_RESULT result;
 
@@ -35,5 +34,6 @@ class $modify(MyLevelEditorLayer, LevelEditorLayer) {
 		if (auto label = typeinfo_cast<CCLabelBMFont*>(geode::OverlayManager::get()->getChildByID(STOPPED_AT))) {
 			label->setString(fmt::format("Stopped at: {}", i).c_str());
 		}
+		LevelEditorLayer::onStopPlaytest();
 	}
 };
