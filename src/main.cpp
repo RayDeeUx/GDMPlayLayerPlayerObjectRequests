@@ -28,9 +28,9 @@ class $modify(MyAppDelegate, AppDelegate) {
 	static void onModify(auto& self) {
 		(void) self.setHookPriorityPre("AppDelegate::trySaveGame", Priority::VeryEarlyPre);
 	}
-	void trySaveGame(bool force) {
+	void trySaveGame(bool p0) {
 		deleteSavedLevels();
-		AppDelegate::trySaveGame(force);
+		AppDelegate::trySaveGame(p0);
 	}
 };
 
